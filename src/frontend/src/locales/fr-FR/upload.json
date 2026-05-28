@@ -12,6 +12,7 @@
     "unsupportedExtension": "Extension non supportée : {{extension}}",
     "tooLarge": "Taille maximale dépassée : {{value}}",
     "tooLong": "La durée audio ({{duration, formatDuration}}) dépasse la limite ({{maxDuration, formatDuration}}).",
+    "unreadable": "Impossible de lire ce fichier. Il est peut-être corrompu ou n'est pas un fichier audio ou vidéo valide.",
     "uploadFailed": "Le transfert a échoué"
   },
   "uploader": {

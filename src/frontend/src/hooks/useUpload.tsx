@@ -177,10 +177,17 @@ export const useUploadZone = () => {
         }
 
         const durationSeconds = await getAudioDuration(file)
-        if (
-          durationSeconds === null ||
-          durationSeconds > MAX_DURATION_SECONDS
-        ) {
+        if (durationSeconds === null) {
+          // The duration could not be determined, most likely because the file
+          // is corrupted or not a valid audio/video file.
+          addToast(
+            <ToasterItem type="error">
+              <span>{t('errors.unreadable')}</span>
+            </ToasterItem>
+          )
+          continue
+        }
+        if (durationSeconds > MAX_DURATION_SECONDS) {
           addToast(
             <ToasterItem type="error">
               <span>
@@ -191,7 +198,7 @@ export const useUploadZone = () => {
                   }),
                   duration: intervalToDuration({
                     start: 0,
-                    end: (durationSeconds ?? 0) * 1000,
+                    end: durationSeconds * 1000,
                   }),
                 })}
               </span>
